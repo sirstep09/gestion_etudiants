@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des étudiants</title>
+</head>
+<body>
+    <h1>Liste des étudiants</h1>
+
+    {% if messages %}
+        <ul>
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <a href="{% url 'etudiant_create' %}">Ajouter un étudiant</a>
+
+    <ul>
+        {% for etudiant in etudiants %}
+            <li>
+                <a href="{% url 'detail_etudiant' etudiant.pk %}">
+                    {{ etudiant.prenom }} {{ etudiant.nom }}
+                </a>
+                : {{ etudiant.programme }}
+            </li>
+        {% empty %}
+            <li>Aucun étudiant pour le moment.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

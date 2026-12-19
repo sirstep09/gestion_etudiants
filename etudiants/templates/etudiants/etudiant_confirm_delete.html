@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Supprimer un étudiant</title>
+</head>
+<body>
+    <h1>Supprimer l'étudiant</h1>
+
+    <p>Voulez-vous vraiment supprimer <strong>{{ etudiant.prenom }} {{ etudiant.nom }}</strong> ({{ etudiant.programme }}) ?</p>
+    <p>Cette action est irréversible.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Oui, supprimer</button>
+        <a href="{% url 'detail_etudiant' etudiant.pk %}">Annuler</a>
+    </form>
+</body>
+</html>

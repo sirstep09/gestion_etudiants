@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if etudiant %}Modifier un étudiant{% else %}Ajouter un étudiant{% endif %}</title>
+</head>
+<body>
+    <h1>{% if etudiant %}Modifier l'étudiant{% else %}Ajouter un étudiant{% endif %}</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">{% if etudiant %}Mettre à jour{% else %}Enregistrer{% endif %}</button>
+    </form>
+
+    <a href="{% url 'liste_etudiants' %}">Retour à la liste</a>
+</body>
+</html>
